@@ -137,6 +137,13 @@ html.menu-open{overflow:hidden}
 .hero p{max-width:46ch;font-size:clamp(16px,1.3vw,18px);margin-top:22px;color:#33373b}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;pointer-events:auto}
 .hero .cta .btn:not(.solid){color:#15181B}
+/* hero entrance: plays when the intro curtain lifts */
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}}
+@keyframes cueIn{from{opacity:0;transform:translate(-50%,20px)}}
+.hero h1,.hero .wrap>p,.hero .cta,.trust{animation:heroIn 1s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+.hero .wrap>p{animation-delay:.12s}.hero .cta{animation-delay:.22s}.trust{animation-delay:.32s}
+.ready .hero h1,.ready .hero .wrap>p,.ready .hero .cta,.ready .trust{animation-play-state:running}
+.trust{display:none}
 .cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:13px;font-weight:600;color:#33373b;display:flex;flex-direction:column;align-items:center;gap:8px}
 .cue i{width:1.5px;height:44px;background:linear-gradient(#15181B 50%,transparent 50%);background-size:100% 12px;animation:cue 1.2s linear infinite}
 @keyframes cue{to{background-position:0 12px}}
@@ -166,7 +173,15 @@ html.menu-open{overflow:hidden}
 #mclBar i{flex:1;height:5px;border-radius:3px;background:currentColor;opacity:.18;transition:background .4s,opacity .4s}
 #mclBar i.done{background:var(--pink);opacity:1}
 @media(max-width:760px){.claims{display:none}.stagebox{left:12px;right:12px;width:auto;bottom:calc(16px + env(safe-area-inset-bottom));padding:14px 16px;border-radius:12px;background:color-mix(in srgb,#ECEAE4 86%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.hud.night .stagebox{background:rgba(16,22,30,.78)}.stagebox h3{font-size:clamp(26px,8vw,34px);margin:6px 0 8px}.stagebox p{font-size:14.5px;line-height:1.45}.hero .wrap{justify-content:flex-start;padding-top:calc(98px + env(safe-area-inset-top));padding-bottom:24px}.hero h1{font-size:clamp(34px,10.4vw,48px)}.hero p{margin-top:16px;font-size:15.5px}.hero .cta{margin-top:22px}.hero .cta .btn{flex:1 1 auto;justify-content:center}.cue{display:none}
- .mcl{display:block;margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}.mcl small{font-size:12px;font-weight:600;opacity:.8}}
+ .mcl{display:block;margin-top:12px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}.mcl small{font-size:12px;font-weight:600;opacity:.8}
+ .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+ .trust span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 12.5px/1.2 Archivo,sans-serif;color:#15181B;box-shadow:0 8px 18px -14px rgba(0,0,0,.55)}
+ .trust i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px rgba(255,61,127,.18)}
+ .hero .cue{display:flex;bottom:calc(20px + env(safe-area-inset-bottom));padding:9px 16px 7px;gap:6px;border-radius:18px;background:rgba(241,239,234,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#15181B;font-size:12.5px;box-shadow:0 10px 24px -14px rgba(0,0,0,.6);animation:cueIn 1s .5s cubic-bezier(.2,.8,.2,1) both;animation-play-state:paused}
+ .ready .hero .cue{animation-play-state:running}
+ .hero .cue{flex-direction:row;padding:10px 16px;gap:10px}.hero .cue i{width:8px;height:8px;margin-top:-4px;background:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:cueBob 1.4s ease-in-out infinite}}
+@keyframes cueBob{50%{transform:translateY(4px) rotate(45deg)}}
+@media(max-width:760px) and (max-height:700px){.trust{display:none}.hero .cue{display:none}}
 @media(max-height:520px) and (orientation:landscape){.hero .wrap{justify-content:center;padding-top:60px;padding-bottom:12px}.hero h1{font-size:clamp(26px,5vw,38px);max-width:18ch}.hero p{display:none}.hero .cta{margin-top:14px}.hero .btn{min-height:42px}.cue,.claims{display:none}.stagebox{left:auto;right:16px;bottom:12px;width:min(360px,48vw);padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#ECEAE4 86%,transparent)}.hud.night .stagebox{background:rgba(16,22,30,.78)}.stagebox h3{font-size:22px;margin:4px 0 6px}.stagebox p{font-size:13px}}
 </style>
 <section id="build" aria-label="How a Sky Builders home goes up">
@@ -176,6 +191,7 @@ html.menu-open{overflow:hidden}
       <h1>We price your block before we build on it.</h1>
       <p>New homes, knockdown-rebuilds, second storeys and extensions across Perth. Before you sign, you get a price based on your site, a construction program, a WA contract and your insurance certificate.</p>
       <div class="cta"><a class="btn solid" href="#contact">Book a site consultation</a><a class="btn" href="tel:0426179366">Call 0426 179 366</a></div>
+      <div class="trust"><span><i></i>Registered WA builder</span><span><i></i>Fixed-price contract</span><span><i></i>Master Builders member</span></div>
     </div><div class="cue"><span>Scroll to build</span><i></i></div></div>
     <div class="hud" id="hud" aria-live="polite">
       <div class="stagebox"><div class="t" id="stageT"><div class="n"><b></b><span id="stN">Stage 1 of 6</span></div><h3 id="stH">Setting out</h3><p id="stP"></p></div><div class="mcl" aria-hidden="true"><small>Progress claims paid: <b id="mclN">0</b> of 6</small><div id="mclBar"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
@@ -913,7 +929,7 @@ if(window.gsap&&window.ScrollTrigger){
 /* ---------- Intro ---------- */
 const intro=$('#intro'); let pct=0;
 const step=()=>{ const ready=window.__glReady||window.__glFailed; pct=Math.min(ready?100:92,pct+(ready?9:3+Math.random()*4)); $('#introBar').style.width=pct+'%'; $('#introPct').textContent=Math.round(pct)+'%';
-  if(pct>=100){ setTimeout(()=>{intro.classList.add('go'); setTimeout(()=>intro.remove(),1200);},250); } else setTimeout(step,RM?10:60); };
+  if(pct>=100){ setTimeout(()=>{intro.classList.add('go'); setTimeout(()=>document.body.classList.add('ready'),350); window.__heroT=performance.now()+350; setTimeout(()=>intro.remove(),1200);},250); } else setTimeout(step,RM?10:60); };
 step(); setTimeout(()=>{window.__glFailed=true},6000);
 }
 </script>
@@ -1004,6 +1020,19 @@ const r1=new THREE.Mesh(gable(10,2.6,12.8),roofM); r1.rotation.y=Math.PI/2; r1.p
 const r2=new THREE.Mesh(gable(6.9,1.9,6.9),roofM); r2.position.set(7,3.15,-4.95); r2.castShadow=true;
 const roofs=[r1,r2]; roofs.forEach(r=>{r.userData.y=r.position.y; r.visible=false; H.add(r);});
 
+// hero: a glowing blueprint of the finished house hovers over the empty block, then dissolves as setting out begins
+const ghost=new THREE.Group(); H.add(ghost);
+const gLine=new THREE.LineBasicMaterial({color:0x006aa6,transparent:true,opacity:0,depthWrite:false});
+const gFill=new THREE.MeshBasicMaterial({color:0x0075b1,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
+const gPink=new THREE.LineBasicMaterial({color:0xff3d7f,transparent:true,opacity:0,depthWrite:false});
+const gAdd=(geo,pos,rot)=>{const l=new THREE.LineSegments(new THREE.EdgesGeometry(geo),gLine), f=new THREE.Mesh(geo,gFill); [l,f].forEach(o=>{o.position.copy(pos); if(rot) o.rotation.copy(rot); ghost.add(o);});};
+V.forEach(v=>gAdd(new THREE.BoxGeometry(v.x1-v.x0,v.h,v.z1-v.z0),new THREE.Vector3((v.x0+v.x1)/2,.35+v.h/2,(v.z0+v.z1)/2)));
+roofs.forEach(r=>gAdd(r.geometry,r.position,r.rotation));
+opens.forEach(o=>{const g=o.geometry.clone(); const l=new THREE.LineSegments(new THREE.EdgesGeometry(g),gLine); l.position.copy(o.position); ghost.add(l);});
+// a pink dimension line along the front of the house, with end ticks
+{const y=.06,z=7.2,pts=[[-8,z],[10,z],[-8,z-.6],[-8,z+.6],[10,z-.6],[10,z+.6]].map(([x,zz])=>new THREE.Vector3(x,y,zz)); const g=new THREE.BufferGeometry().setFromPoints([pts[0],pts[1],pts[2],pts[3],pts[4],pts[5]]); ghost.add(new THREE.LineSegments(g,gPink));}
+
+
 // handover: driveway, lawn, trees, warm lights
 const drive=new THREE.Mesh(new THREE.PlaneGeometry(4.6,17.4),M('#9d9a94')); drive.rotation.x=-Math.PI/2; drive.position.set(7,.03,10.3); drive.scale.set(1,.001,1); drive.receiveShadow=true; H.add(drive);
 const lawn=new THREE.Mesh(new THREE.PlaneGeometry(13,11.5),M('#6f8f4e')); lawn.rotation.x=-Math.PI/2; lawn.position.set(-2,.025,11.2); lawn.scale.setScalar(.001); lawn.receiveShadow=true; H.add(lawn);
@@ -1045,7 +1074,7 @@ function frame(t){
   const s0=cl((P+.25)/1.0), s1=st(1), s2=st(2), s3=st(3), s4=st(4), s5=st(5);
 
   // camera: slow orbit from a high survey view down to street level
-  const narrow=W<760, a=-.75+F*1.05+smx*.07, rad=(narrow?118:58)-F*(narrow?22:12), y=(28-F*17)*(narrow?1.6:1)+smy*2;
+  const narrow=W<760, a=-.75+F*1.05+smx*.07, hz=narrow?1-cl(F*9):0, rad=(narrow?118:58)-F*(narrow?22:12)-hz*30, y=(28-F*17)*(narrow?1.6:1)+smy*2;
   cam.position.set(Math.sin(a)*rad,y,Math.cos(a)*rad); cam.lookAt(0,1.6-F*.4,1.5);
 
   // setting out
@@ -1065,6 +1094,13 @@ function frame(t){
   opens.forEach((o,i)=>{const k=ease(cl(s4*2-1-i*.05));o.scale.setScalar(Math.max(.001,k));o.visible=k>.005;});
   {const k=ease(cl(s4*2-1.1));gdoor.scale.setScalar(Math.max(.001,k));gdoor.visible=k>.005;}
 
+  // blueprint ghost: rises into place after the intro, breathes, then fades out as the pegs go in
+  { const start=window.__heroT||1e12, k=RM?1:ease(cl((t-start)/1600)), fade=1-cl(s0*1.8), vis=k*fade;
+    ghost.visible=vis>.01;
+    if(ghost.visible){ const pulse=RM?1:.82+.18*Math.sin(t*.0024);
+      gLine.opacity=.95*vis*pulse; gFill.opacity=.16*vis; gPink.opacity=vis*pulse;
+      ghost.scale.set(1,Math.max(.001,k),1); ghost.position.y=RM?0:(1-k)*1.5+Math.sin(t*.0013)*.18; } }
+
   // handover at dusk
   drive.scale.y=Math.max(.001,s5); lawn.scale.setScalar(Math.max(.001,s5)); drive.visible=lawn.visible=s5>.005;
   trees.forEach((tr,i)=>{const k=ease(cl(s5*1.6-i*.2));tr.scale.setScalar(Math.max(.001,k));tr.visible=k>.005;});
@@ -1074,7 +1110,8 @@ function frame(t){
   pin.style.background='#'+cA.getHexString();
 
   // phones: the block sits low under the hero heading, then rises above the stage card as the build starts
-  if(W<760){ const oy=Hh*(-.12+.26*cl(F*9)); if(!(Math.abs(oy-lastOy)<=.5)){ lastOy=oy; cam.setViewOffset(W,Hh,0,oy,W,Hh); cam.updateProjectionMatrix(); } }
+  if(W>900){ const ox=-W*(.27-.11*cl(F*9)); if(!(Math.abs(ox-lastOy)<=.5)){ lastOy=ox; cam.setViewOffset(W,Hh,ox,0,W,Hh); cam.updateProjectionMatrix(); } }
+  if(W<760){ const oy=Hh*(-.31+.45*cl(F*9)); if(!(Math.abs(oy-lastOy)<=.5)){ lastOy=oy; cam.setViewOffset(W,Hh,0,oy,W,Hh); cam.updateProjectionMatrix(); } }
 
   R.render(S,cam);
   if(last<0){ last=t; window.__glReady=true; }
